@@ -607,3 +607,8 @@ html:not(.js) .tabpanel + .tabpanel { margin-top: 32px; }
   .paths-figure .paths-labels { display: none; }
   .paths-figure svg { margin: 0 auto; }
 }
+
+/* 手機版：10–11px 的小標籤至少 12px */
+@media (max-width: 760px) {
+  .brand-en, .idx-no, .footer-label, .doc-tab, .tab .tab-no { font-size: 12px; }
+}
