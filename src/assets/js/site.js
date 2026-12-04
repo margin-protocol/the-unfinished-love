@@ -7,6 +7,18 @@
 (function () {
   'use strict';
 
+  /* ---------- 語言 ---------- */
+  var EN = document.documentElement.lang === 'en';
+  var TXT = EN
+    ? { copied: 'Command copied', copiedShort: 'Copied', copyFail: "Couldn't copy automatically. Please select the text by hand.", close: 'Close', menu: 'Menu' }
+    : { copied: '已複製指令', copiedShort: '已複製', copyFail: '無法自動複製，請手動選取文字', close: '關閉', menu: '目錄' };
+  // 「中／EN」切換：記住選擇（跟工作室官網共用 mp-lang）
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-lang-switch]');
+    if (!a) return;
+    try { localStorage.setItem('mp-lang', a.getAttribute('data-lang-switch')); } catch (err) { /* 無痕模式等情況，忽略 */ }
+  });
+
   /* ---------- 提示 ---------- */
   var toastEl = document.querySelector('.toast');
   var toastTimer;
@@ -46,17 +58,17 @@
     var btn = e.target.closest('[data-copy]');
     if (!btn) return;
     var text = btn.getAttribute('data-copy');
-    var msg = btn.getAttribute('data-copied') || '已複製指令';
+    var msg = btn.getAttribute('data-copied') || TXT.copied;
     copyText(text).then(function () {
       toast(msg);
       var label = btn.querySelector('.copy-label');
       if (label) {
         var old = label.textContent;
-        label.textContent = '已複製';
+        label.textContent = TXT.copiedShort;
         setTimeout(function () { label.textContent = old; }, 1600);
       }
     }, function () {
-      toast('無法自動複製，請手動選取文字');
+      toast(TXT.copyFail);
     });
   });
 
@@ -67,7 +79,7 @@
     if (!toggle || !nav) return;
     toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     nav.classList.toggle('is-open', open);
-    toggle.querySelector('.nav-toggle-label').textContent = open ? '關閉' : '目錄';
+    toggle.querySelector('.nav-toggle-label').textContent = open ? TXT.close : TXT.menu;
   }
   if (toggle && nav) {
     toggle.addEventListener('click', function () {

@@ -18,5 +18,12 @@
   "_studioUrl說明": "MARGIN PROTOCOL 官方網站。",
 
   "ogImage": "assets/img/og-image.png",
-  "ogImageAlt": "暖紙色背景上的兩張椅子，中間一條沒有打結的紅線。"
+  "ogImageAlt": "暖紙色背景上的兩張椅子，中間一條沒有打結的紅線。",
+
+  "_en說明": "英文版（/en/）用的文字，沒寫的欄位沿用上面的中文設定。英文頁面在 src/pages/en/。",
+  "en": {
+    "workTitle": "The Unfinished Love",
+    "tagline": "An interactive narrative about marriage, choice and farewell.",
+    "ogImageAlt": "Two chairs on warm paper-coloured ground, with an untied red thread between them."
+  }
 }

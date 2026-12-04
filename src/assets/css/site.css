@@ -612,3 +612,46 @@ html:not(.js) .tabpanel + .tabpanel { margin-top: 32px; }
 @media (max-width: 760px) {
   .brand-en, .idx-no, .footer-label, .doc-tab, .tab .tab-no { font-size: 12px; }
 }
+
+
+/* ==========================================================================
+   語言切換「中／EN」與英文版（/en/）微調
+   英文版沿用同一組字體，只把為中文設計的寬字距收窄。
+   ========================================================================== */
+.nav-lang { display: flex; align-items: center; }
+.lang-toggle {
+  display: inline-flex; align-items: center; gap: 4px; min-height: 36px; margin-left: 8px; padding: 0 12px;
+  border: 1px solid var(--line); border-radius: 999px; text-decoration: none; font-size: 13px; letter-spacing: .06em; line-height: 1;
+  color: var(--brown); transition: border-color .25s, color .25s;
+}
+.lang-toggle:hover { border-color: var(--brown); color: var(--ink); }
+.lang-on { color: var(--ink); }
+.lang-sep { color: var(--line); }
+@media (max-width: 760px) {
+  .js .nav-lang { justify-content: center; padding-top: 16px; }
+  .js .lang-toggle { margin: 0; min-height: 44px; padding: 0 18px; font-size: 14px; }
+}
+
+html[lang="en"] body { letter-spacing: .005em; }
+html[lang="en"] h1, html[lang="en"] h2, html[lang="en"] h3, html[lang="en"] h4 { letter-spacing: .01em; }
+html[lang="en"] .brand-zh { letter-spacing: .04em; }
+html[lang="en"] .nav-link, html[lang="en"] .nav-sub-label, html[lang="en"] .nav-group-btn { letter-spacing: .04em; }
+html[lang="en"] .btn { letter-spacing: .05em; }
+html[lang="en"] .btn-small { letter-spacing: .04em; }
+html[lang="en"] .hero-title { letter-spacing: .04em; }
+html[lang="en"] .hero-en { letter-spacing: .3em; }
+html[lang="en"] .hero-line, html[lang="en"] .callout-line { letter-spacing: .02em; }
+html[lang="en"] .prose, html[lang="en"] .ms-body { letter-spacing: .01em; line-height: 1.95; }
+html[lang="en"] .prose .beat { letter-spacing: .04em; }
+html[lang="en"] .agreement-head h3 { letter-spacing: .12em; padding-left: .12em; }
+html[lang="en"] .pill-draft { letter-spacing: .1em; padding: 0 8px; }
+html[lang="en"] .clauses .clause-h { letter-spacing: .14em; text-transform: uppercase; }
+html[lang="en"] .field-label, html[lang="en"] .sig span, html[lang="en"] .kv-row dt,
+html[lang="en"] .ledger caption, html[lang="en"] .ledger th { letter-spacing: .03em; }
+html[lang="en"] .choices li { letter-spacing: .04em; }
+html[lang="en"] .tab .tab-name, html[lang="en"] .person-head h3, html[lang="en"] .life-cat b,
+html[lang="en"] .issues h4, html[lang="en"] .path h3, html[lang="en"] .command h3,
+html[lang="en"] .steps b, html[lang="en"] .preview-index a, html[lang="en"] .ms-head h2,
+html[lang="en"] .ms-body .time { letter-spacing: .03em; }
+html[lang="en"] .ledger td:first-child { white-space: normal; }
+html[lang="en"] .nav-toggle { letter-spacing: .08em; }

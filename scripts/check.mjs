@@ -18,7 +18,9 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
 const BASE = '/the-unfinished-love/';
 const SHOTS = process.argv.includes('--shots');
-const PAGES = ['index', 'story', 'archive', 'possibilities', 'guide', 'preview', 'begin', '404'];
+const ZH_PAGES = ['index', 'story', 'archive', 'possibilities', 'guide', 'preview', 'begin', '404'];
+// 英文版在 en/ 底下
+const PAGES = [...ZH_PAGES, ...ZH_PAGES.map((p) => `en/${p}`)];
 const WIDTHS = [320, 360, 375, 390, 400, 768, 1280, 1440];
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png' };
 
@@ -34,7 +36,7 @@ const origin = `http://127.0.0.1:${server.address().port}`;
 
 const browser = await chromium.launch({ executablePath: existsSync('/usr/bin/google-chrome') ? '/usr/bin/google-chrome' : undefined });
 const problems = [];
-const url = (slug) => `${origin}${BASE}${slug === 'index' ? '' : slug + '.html'}`;
+const url = (slug) => `${origin}${BASE}${/(^|\/)index$/.test(slug) ? slug.replace(/index$/, '') : slug + '.html'}`;
 
 for (const w of WIDTHS) {
   const ctx = await browser.newContext({ viewport: { width: w, height: 900 }, deviceScaleFactor: 1 });
@@ -56,12 +58,13 @@ for (const w of WIDTHS) {
       return { scroll: document.documentElement.scrollWidth > docW, bad: bad.slice(0, 5) };
     });
     if (over.scroll || over.bad.length) problems.push(`[${w}] ${slug} 橫向溢出：${over.bad.join(', ')}`);
-    if (SHOTS && (w === 390 || w === 1440) && slug !== '404') {
+    if (SHOTS && (w === 390 || w === 1440) && !slug.endsWith('404')) {
       await page.evaluate(() => document.querySelectorAll('.reveal').forEach((e) => e.classList.add('is-in')));
       await page.waitForTimeout(400);
       await mkdir(join(root, 'docs/screenshots'), { recursive: true });
-      const n = String(PAGES.indexOf(slug) + 1).padStart(2, '0');
-      await page.screenshot({ path: join(root, `docs/screenshots/${n}-${slug}-${w === 390 ? 'mobile' : 'desktop'}.jpg`), fullPage: true, type: 'jpeg', quality: 82 });
+      const bare = slug.replace(/^en\//, '');
+      const n = String(ZH_PAGES.indexOf(bare) + 1).padStart(2, '0');
+      await page.screenshot({ path: join(root, `docs/screenshots/${slug.startsWith('en/') ? 'en-' : ''}${n}-${bare}-${w === 390 ? 'mobile' : 'desktop'}.jpg`), fullPage: true, type: 'jpeg', quality: 82 });
     }
   }
   await ctx.close();
@@ -112,6 +115,25 @@ for (const w of WIDTHS) {
     if (got !== want) problems.push(`複製結果不符：${want} → ${got}`);
   }
   if (!(await page.textContent('.toast')).includes('已複製指令')) problems.push('缺少「已複製指令」提示');
+
+  // 英文版：指令照樣複製中文、提示改英文
+  await page.goto(url('en/guide'));
+  const enCmds = await page.$$('[data-copy]');
+  if (enCmds.length !== 6) problems.push(`英文版指令複製按鈕數量為 ${enCmds.length}（應為 6）`);
+  await enCmds[0].click();
+  if ((await page.evaluate(() => navigator.clipboard.readText())) !== '/婚姻檔案') problems.push('英文版複製結果不符');
+  if (!(await page.textContent('.toast')).includes('Command copied')) problems.push('英文版缺少「Command copied」提示');
+
+  // 語言切換：停在同一頁，並記住選擇
+  await page.goto(url('archive'));
+  await page.click('.nav-toggle');
+  await page.click('.lang-toggle');
+  await page.waitForURL(/\/en\/archive\.html$/);
+  if ((await page.evaluate(() => localStorage.getItem('mp-lang'))) !== 'en') problems.push('切到英文後沒有記住選擇');
+  await page.click('.nav-toggle');
+  await page.click('.lang-toggle');
+  await page.waitForURL(/\/the-unfinished-love\/archive\.html$/);
+  if ((await page.evaluate(() => localStorage.getItem('mp-lang'))) !== 'zh') problems.push('切回中文後沒有記住選擇');
 
   // 分頁鍵盤操作
   await page.goto(url('archive'));

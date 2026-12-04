@@ -1,16 +1,17 @@
 <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="./" aria-label="{{config.workTitle}} {{config.workTitleEn}}，回到首頁">
+      <a class="brand" href="./" aria-label="{{config.workTitle}} {{config.workTitleEn}}{{t.homeLabel}}">
         <span class="brand-zh">{{config.workTitle}}</span>
-        <span class="brand-en">{{config.workTitleEn}}</span>
+        <span class="brand-en">{{config.brandSub}}</span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
         <span class="nav-toggle-bars" aria-hidden="true"></span>
-        <span class="nav-toggle-label">目錄</span>
+        <span class="nav-toggle-label">{{t.menu}}</span>
       </button>
-      <nav class="site-nav" id="site-nav" aria-label="主要導覽">
+      <nav class="site-nav" id="site-nav" aria-label="{{t.mainNav}}">
         <ul>
           {{nav}}
+          <li class="nav-lang"><a class="lang-toggle" href="{{lang.href}}" hreflang="{{t.otherHreflang}}" data-lang-switch="{{lang.code}}" aria-label="{{t.langLabel}}" title="{{t.langLabel}}"><span class="lang-on" aria-hidden="true">{{t.langCurrent}}</span><span class="lang-sep" aria-hidden="true">／</span><span class="lang-off" aria-hidden="true">{{t.langOther}}</span></a></li>
         </ul>
       </nav>
     </div>
