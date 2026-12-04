@@ -195,7 +195,7 @@ for (const lang of LANGS) {
       page: {
         ...meta,
         slug,
-        fullTitle: slug === 'index' ? `${C.workTitle}${t.sep}${config.workTitleEn}` : `${meta.title}${t.sep}${lang === 'en' ? C.workTitle : `${C.workTitle} ${config.workTitleEn}`}`,
+        fullTitle: slug === 'index' ? `${C.workTitle}${t.sep}${C.brandSub}` : `${meta.title}${t.sep}${lang === 'en' ? C.workTitle : `${C.workTitle} ${config.workTitleEn}`}`,
         canonical: config.siteUrl ? `<link rel="canonical" href="${site}${pagePath(slug, lang)}">` : '',
         alternates,
         ogUrl: config.siteUrl ? `<meta property="og:url" content="${site}${pagePath(slug, lang)}">` : '',
