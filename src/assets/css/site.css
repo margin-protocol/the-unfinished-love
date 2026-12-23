@@ -47,8 +47,8 @@ body {
 }
 img, svg { max-width: 100%; height: auto; display: block; }
 a { color: inherit; }
-p { margin: 0 0 1em; }
-h1, h2, h3, h4 { font-family: var(--serif); font-weight: 500; line-height: 1.45; margin: 0 0 .6em; letter-spacing: .04em; }
+p { margin: 0 0 1em; text-wrap: pretty; }
+h1, h2, h3, h4 { font-family: var(--serif); font-weight: 500; line-height: 1.45; margin: 0 0 .6em; letter-spacing: .04em; text-wrap: balance; word-break: keep-all; overflow-wrap: anywhere; } /* 標題只在標點或 <wbr> 的地方換行 */
 h1 { font-size: clamp(28px, 4.2vw, 40px); }
 h2 { font-size: clamp(22px, 2.6vw, 28px); }
 h3 { font-size: 20px; }
@@ -199,7 +199,7 @@ html:not(.js) .nav-group:focus-within > .nav-sub { display: block; }
 .btn[disabled], .btn[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
 
 .is-pending {
-  display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; cursor: not-allowed; opacity: .75;
+  display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; cursor: not-allowed;
 }
 .btn.is-pending { background: transparent; color: var(--brown); border-style: dashed; border-color: var(--brown); }
 .pending-note {
@@ -268,7 +268,7 @@ html:not(.js) .nav-group:focus-within > .nav-sub { display: block; }
 }
 .kv-row dt { font-size: 14px; color: var(--brown); letter-spacing: .1em; }
 .kv-row dd { margin: 0; overflow-wrap: anywhere; }
-.unconfirmed { color: var(--brown); opacity: .75; font-size: 15px; }
+.unconfirmed { color: var(--brown); font-size: 15px; }
 
 .pill {
   display: inline-block; padding: 0 10px; border-radius: 10px; font-size: 13px; line-height: 22px;
@@ -333,7 +333,7 @@ html:not(.js) .nav-group:focus-within > .nav-sub { display: block; }
 .party { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
 .field { padding: 12px 0; border-bottom: 1px dashed var(--line); }
 .field-label { display: block; font-size: 13px; color: var(--brown); letter-spacing: .14em; }
-.field-blank { display: block; min-height: 1.8em; color: var(--brown); opacity: .55; font-size: 14px; }
+.field-blank { display: block; min-height: 1.8em; color: var(--brown); font-size: 14px; }
 .clauses { margin: 22px 0; padding: 22px; border: 1px solid var(--line); background: var(--paper); text-align: center; }
 .clauses p { margin: 0; color: var(--brown); font-family: var(--serif); }
 .clauses .clause-h { font-size: 13px; letter-spacing: .3em; margin-bottom: 10px; color: var(--ink); }
@@ -421,7 +421,7 @@ html:not(.js) .tabpanel + .tabpanel { margin-top: 32px; }
 .paths { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 28px); }
 .path { padding: 28px 26px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--inner); }
 .path-mark { display: block; width: 36px; height: 1px; background: var(--red); margin-bottom: 22px; }
-.path h3 { letter-spacing: .2em; }
+.path h2 { font-size: 20px; letter-spacing: .2em; }
 .path p { color: var(--brown); font-size: 16px; }
 .path p:last-child { margin: 0; }
 .canon-note { max-width: var(--read); margin: clamp(40px, 6vw, 64px) auto 0; font-size: 14px; color: var(--brown); text-align: center; }
@@ -608,9 +608,17 @@ html:not(.js) .tabpanel + .tabpanel { margin-top: 32px; }
   .paths-figure svg { margin: 0 auto; }
 }
 
-/* 手機版：10–11px 的小標籤至少 12px */
-@media (max-width: 760px) {
-  .brand-en, .idx-no, .footer-label, .doc-tab, .tab .tab-no { font-size: 12px; }
+/* 10–11px 的拉丁小標籤一律提高到 12px，字距收一點，寬度才不會跟著變 */
+.brand-en, .nav-sub-en, .kicker, .doc-meta, .doc-tab, .doc-no, .tab .tab-no, .steps li::before,
+.preview-index a span, .ms-foot, .turner-dir, .turner-folio, .footer-work, .footer-label, .idx-no { font-size: 12px; }
+.brand-en { letter-spacing: .2em; }
+.nav-sub-en, .doc-tab { letter-spacing: .14em; }
+.footer-work { letter-spacing: .24em; }
+@media (max-width: 480px) { .doc-meta { letter-spacing: .04em; } } /* 手機上編號列維持一行 */
+
+/* 手指操作的裝置：頁尾連結、語言切換的點擊高度補到 44px */
+@media (pointer: coarse) {
+  .footer-index a, .footer-links a, .lang-toggle, .nav-cta { min-height: 44px; }
 }
 
 
@@ -650,7 +658,7 @@ html[lang="en"] .field-label, html[lang="en"] .sig span, html[lang="en"] .kv-row
 html[lang="en"] .ledger caption, html[lang="en"] .ledger th { letter-spacing: .03em; }
 html[lang="en"] .choices li { letter-spacing: .04em; }
 html[lang="en"] .tab .tab-name, html[lang="en"] .person-head h3, html[lang="en"] .life-cat b,
-html[lang="en"] .issues h4, html[lang="en"] .path h3, html[lang="en"] .command h3,
+html[lang="en"] .issues h4, html[lang="en"] .path h2, html[lang="en"] .command h3,
 html[lang="en"] .steps b, html[lang="en"] .preview-index a, html[lang="en"] .ms-head h2,
 html[lang="en"] .ms-body .time { letter-spacing: .03em; }
 html[lang="en"] .ledger td:first-child { white-space: normal; }
